@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM WBCS ACADEMY 9732974125 ONLINE MOCK TEST 25</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #f4f7f6; color: #333; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { font-size: 20px; text-align: center; color: #1a5276; margin-bottom: 20px; border-bottom: 2px solid #1a5276; padding-bottom: 10px; }
+        
+        /* Form Styling */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="tel"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        .error-msg { color: #d9534f; font-size: 14px; margin-top: 5px; display: none; }
+        .btn { background-color: #27ae60; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; font-weight: bold; }
+        .btn:hover { background-color: #219150; }
+        
+        /* Quiz Header */
+        #quiz-header { display: flex; justify-content: space-between; align-items: center; background: #eaeaea; padding: 10px 15px; border-radius: 5px; margin-bottom: 20px; position: sticky; top: 0; z-index: 100; }
+        #timer { font-size: 18px; font-weight: bold; color: #c0392b; }
+        
+        /* Question Card */
+        .q-card { margin-bottom: 20px; padding: 15px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa; }
+        .q-title { font-weight: bold; margin-bottom: 10px; }
+        .option-label { display: block; margin: 6px 0; padding: 8px 12px; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; background: #fff; transition: 0.2s; }
+        .option-label:hover { background-color: #f0f0f0; }
+        .option-label input { margin-right: 10px; }
+        
+        /* Preview Results Highlights */
+        .correct-ans { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; font-weight: bold; }
+        .wrong-ans { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; font-weight: bold; }
+        
+        #result-box { text-align: center; padding: 20px; background: #e8f8f5; border: 1px solid #a3e4d7; border-radius: 8px; margin-bottom: 20px; }
+        #result-box h2 { color: #117a65; margin-bottom: 10px; }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>MM WBCS ACADEMY 9732974125 ONLINE MOCK TEST 25</h1>
+
+    <!-- Login Form -->
+    <div id="login-sec">
+        <form id="loginForm" onsubmit="startQuiz(event)">
+            <div class="form-group">
+                <label for="fullName">Full Name (পূর্ণ নাম):</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+                <div id="nameError" class="error-msg">invalid input</div>
+            </div>
+            <div class="form-group">
+                <label for="mobileNum">Mobile Number (মোবাইল নম্বর):</label>
+                <input type="tel" id="mobileNum" placeholder="10 digit mobile number" required>
+                <div id="mobileError" class="error-msg">invalid number</div>
+            </div>
+            <button type="submit" class="btn">Start Examination</button>
+        </form>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz-sec" class="hidden">
+        <div id="quiz-header">
+            <div><strong>Candidate:</strong> <span id="candidate-name"></span></div>
+            <div id="timer">Time Remaining: 40:00</div>
+        </div>
+        
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" class="btn" onclick="submitQuiz()">Submit Test</button>
+        </form>
+    </div>
+
+    <!-- Result Section -->
+    <div id="result-sec" class="hidden">
+        <div id="result-box">
+            <h2>Test Results</h2>
+            <p id="score-text" style="font-size: 18px; font-weight: bold;"></p>
+            <p id="sub-status" style="color: #666; margin-top: 5px;"></p>
+        </div>
+        <h3 style="margin-bottom: 15px; color: #333;">Answer Key & Review:</h3>
+        <div id="review-container"></div>
+    </div>
+</div>
+
+<script>
+    // Paste your Google Apps Script Web App URL here
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRZSCX56l9ZYX-QbJrP4hMgfKq1dPKaJhj4aBuZkdm8Cp2VSTWMZ1szbsP0Gw2V3yyzw/exec";
+
+    // 50 Questions Data Source from WB Panchayat MCQs 1.pdf (Mock Test 25)
+    const quizData = [
+        { q: "1. ভারতীয় সংবিধানের 73তম সংশোধনী কার্যকর হয় কবে?", options: ["A. 26 January 1992", "B. 24 April 1993", "C. 15 August 1993", "D. 2 October 1993"], ans: 1 },
+        { q: "2. ভারতীয় সংবিধানের কোন ধারায় গ্রাম পঞ্চায়েত গঠনের নির্দেশ দেওয়া হয়েছে?", options: ["A. Article 40", "B. Article 32", "C. Article 44", "D. Article 48"], ans: 0 },
+        { q: "3. পশ্চিমবঙ্গে ত্রিস্তরীয় পঞ্চায়েত ব্যবস্থা প্রথম চালু হয় কোন সালে?", options: ["A. 1957", "B. 1963", "C. 1973", "D. 1978"], ans: 3 },
+        { q: "4. ভারতের প্রথম পঞ্চায়েতি রাজ ব্যবস্থা কোন রাজ্যে চালু হয়েছিল?", options: ["A. পশ্চিমবঙ্গ", "B. রাজস্থান", "C. গুজরাট", "D. মহারাষ্ট্র"], ans: 1 },
+        { q: "5. ভারতীয় সংবিধানের কোন তফসিলে পঞ্চায়েতের 29টি বিষয় অন্তর্ভুক্ত রয়েছে?", options: ["A. নবম তফসিল", "B. দশম তফসিল", "C. একাদশ তফসিল", "D. দ্বাদশ তফসিল"], ans: 2 },
+        { q: "6. পঞ্চায়েত নির্বাচনের দায়িত্ব কোন সংস্থার উপর ন্যস্ত?", options: ["A. Election Commission of India", "B. State Election Commission", "C. Finance Commission", "D. District Magistrate"], ans: 1 },
+        { q: "7. ভারতীয় সংবিধানের কোন ধারায় রাজ্য নির্বাচন কমিশনের উল্লেখ রয়েছে?", options: ["A. Article 243K", "B. Article 243G", "C. Article 280", "D. Article 324"], ans: 0 },
+        { q: "8. ভারতীয় সংবিধানের কোন সংশোধনীর মাধ্যমে পৌরসভাকে সাংবিধানিক মর্যাদা দেওয়া হয়?", options: ["A. 42nd", "B. 52nd", "C. 73rd", "D. 74th"], ans: 3 },
+        { q: "9. ভারতের সংবিধান সভার স্থায়ী সভাপতি কে ছিলেন?", options: ["A. জওহরলাল নেহরু", "B. ড. রাজেন্দ্র প্রসাদ", "C. বি. আর. আম্বেদকর", "D. সর্দার বল্লভভাই প্যাটেল"], ans: 1 },
+        { q: "10. ভারতের সংবিধানের খসড়া কমিটির চেয়ারম্যান কে ছিলেন?", options: ["A. ড. রাজেন্দ্র প্রসাদ", "B. কে. এম. মুন্সি", "C. ড. বি. আর. আম্বেদকর", "D. জওহরলাল নেহরু"], ans: 2 },
+        { q: "11. ভারতের জাতীয় কংগ্রেসের প্রথম অধিবেশন কোথায় অনুষ্ঠিত হয়েছিল?", options: ["A. কলকাতা", "B. বোম্বে", "C. মাদ্রাজ", "D. দিল্লি"], ans: 1 },
+        { q: "12. চিরস্থায়ী বন্দোবস্ত কে প্রবর্তন করেন?", options: ["A. লর্ড ওয়েলেসলি", "B. লর্ড ডালহৌসি", "C. লর্ড কর্নওয়ালিস", "D. লর্ড কার্জন"], ans: 2 },
+        { q: "13. সাঁওতাল বিদ্রোহের প্রধান নেতা কারা ছিলেন?", options: ["A. সিধু ও কানু", "B. তিতুমীর ও দুদু মিঞা", "C. ক্ষুদিরাম ও প্রফুল্ল চাকী", "D. বিনয় ও বাদল"], ans: 0 },
+        { q: "14. ভারতের জাতীয় পরিকল্পনা কমিটি গঠিত হয়েছিল কোন সালে?", options: ["A. 1935", "B. 1938", "C. 1942", "D. 1947"], ans: 1 },
+        { q: "15. ভারতের বৃহত্তম রাজ্য আয়তনের দিক থেকে কোনটি?", options: ["A. মধ্যপ্রদেশ", "B. মহারাষ্ট্র", "C. রাজস্থান", "D. উত্তরপ্রদেশ"], ans: 2 },
+        { q: "16. ভারতের দীর্ঘতম উপদ্বীপীয় নদী কোনটি?", options: ["A. কৃষ্ণা", "B. কাবেরী", "C. মহানদী", "D. গোদাবরী"], ans: 3 },
+        { q: "17. পশ্চিমবঙ্গের সর্বোচ্চ শৃঙ্গ কোনটি?", options: ["A. সান্দাকফু", "B. ফালুট", "C. টাইগার হিল", "D. ঘুম"], ans: 0 },
+        { q: "18. পশ্চিমবঙ্গের কোন জেলায় মাইথন বাঁধ অবস্থিত?", options: ["A. বাঁকুড়া", "B. পশ্চিম বর্ধমান", "C. পুরুলিয়া", "D. বীরভূম"], ans: 1 },
+        { q: "19. ফারাক্কা ব্যারেজ কোন নদীর উপর নির্মিত?", options: ["A. দামোদর", "B. তিস্তা", "C. গঙ্গা", "D. মহানন্দা"], ans: 2 },
+        { q: "20. ভারতের কোন রাজ্যে কাজিরাঙা জাতীয় উদ্যান অবস্থিত?", options: ["A. অসম", "B. মেঘালয়", "C. মণিপুর", "D. ত্রিপুরা"], ans: 0 },
+        { q: "21. মানবদেহের বৃহত্তম গ্রন্থি কোনটি?", options: ["A. অগ্ন্যাশয়", "B. যকৃৎ", "C. থাইরয়েড", "D. পিটুইটারি"], ans: 1 },
+        { q: "22. মানবদেহে রক্ত পরিশোধনের প্রধান কাজ কোন অঙ্গ করে?", options: ["A. ফুসফুস", "B. হৃদপিণ্ড", "C. বৃক্ক", "D. পাকস্থলী"], ans: 2 },
+        { q: "23. ভিটামিন B12-এর অভাবে কোন রোগ হতে পারে?", options: ["A. রাতকানা", "B. স্কার্ভি", "C. রিকেট", "D. মেগালোব্লাস্টিক অ্যানিমিয়া"], ans: 3 },
+        { q: "24. শব্দের তীব্রতা মাপার একক কী?", options: ["A. ডেসিবেল", "B. হার্টজ", "C. নিউটন", "D. জুল"], ans: 0 },
+        { q: "25. কোন ধাতু সাধারণ তাপমাত্রায় তরল অবস্থায় থাকে?", options: ["A. সোডিয়াম", "B. পারদ", "C. অ্যালুমিনিয়াম", "D. তামা"], ans: 1 },
+        { q: "26. ওজোন স্তর বায়ুমণ্ডলের কোন স্তরে অবস্থিত?", options: ["A. ট্রপোস্ফিয়ার", "B. মেসোস্ফিয়ার", "C. স্ট্র্যাটোস্ফিয়ার", "D. থার্মোস্ফিয়ার"], ans: 2 },
+        { q: "27. ভারতের রিজার্ভ ব্যাঙ্ক কবে প্রতিষ্ঠিত হয়?", options: ["A. 1930", "B. 1935", "C. 1947", "D. 1949"], ans: 1 },
+        { q: "28. GST ভারতে কবে চালু হয়েছিল?", options: ["A. 1 April 2016", "B. 1 January 2017", "C. 1 July 2017", "D. 1 April 2018"], ans: 2 },
+        { q: "29. ভারতের অর্থ কমিশন কত বছর অন্তর গঠিত হয়?", options: ["A. 3 বছর", "B. 4 বছর", "C. 5 বছর", "D. 6 বছর"], ans: 2 },
+        { q: "30. নীতি আয়োগ (NITI Aayog) কবে প্রতিষ্ঠিত হয়?", options: ["A. 1 January 2015", "B. 15 August 2014", "C. 26 January 2016", "D. 1 April 2015"], ans: 0 },
+        { q: "31. সুন্দরবন কোন ধরনের অরণ্যের জন্য বিখ্যাত?", options: ["A. পর্ণমোচী অরণ্য", "B. চিরহরিৎ অরণ্য", "C. ম্যানগ্রোভ অরণ্য", "D. সরলবর্গীয় অরণ্য"], ans: 2 },
+        { q: "32. পশ্চিমবঙ্গের রাজ্য প্রাণী কোনটি?", options: ["A. রয়‍্যাল বেঙ্গল টাইগার", "B. মেছো বিড়াল", "C. হাতি", "D. গণ্ডার"], ans: 1 },
+        { q: "33. 'অপারেশন ফ্লাড' কোন বিপ্লবের সঙ্গে সম্পর্কিত?", options: ["A. সবুজ বিপ্লব", "B. নীল বিপ্লব", "C. শ্বেত বিপ্লব", "D. হলুদ বিপ্লব"], ans: 2 },
+        { q: "34. UNESCO-র সদর দপ্তর কোথায় অবস্থিত?", options: ["A. জেনেভা", "B. নিউ ইয়র্ক", "C. প্যারিস", "D. রোম"], ans: 2 },
+        { q: "35. ভারতের প্রথম কৃত্রিম উপগ্রহের নাম কী?", options: ["A. ভাস্কর", "B. আর্যভট্ট", "C. রোহিণী", "D. ইনস্যাট"], ans: 1 },
+        { q: "36. Choose the correct passive voice: \"Someone has stolen my bicycle.\"", options: ["A. My bicycle was stolen.", "B. My bicycle has been stolen.", "C. My bicycle had stolen.", "D. My bicycle is stolen."], ans: 1 },
+        { q: "37. Fill in the blank: Neither of the two boys ___ present.", options: ["A. Are", "B. Were", "C. Is", "D. Have"], ans: 2 },
+        { q: "38. Choose the correct indirect speech: He said, \"I have completed my work.\"", options: ["A. He said that he has completed his work.", "B. He said that he had completed his work.", "C. He said that I had completed my work.", "D. He told that he completed his work."], ans: 1 },
+        { q: "39. Choose the correct preposition: She is good ___ Mathematics.", options: ["A. In", "B. At", "C. On", "D. With"], ans: 1 },
+        { q: "40. Choose the correct article: He is ___ European citizen.", options: ["A. An", "B. A", "C. The", "D. No article"], ans: 1 },
+        { q: "41. Choose the antonym of \"Expand\".", options: ["A. Extend", "B. Enlarge", "C. Contract", "D. Increase"], ans: 2 },
+        { q: "42. দুটি সংখ্যার অনুপাত 3: 5 এবং তাদের যোগফল 64। ছোট সংখ্যাটি কত?", options: ["A. 20", "B. 24", "C. 30", "D. 40"], ans: 1 },
+        { q: "43. একটি দ্রব্যের দাম প্রথমে 20% বৃদ্ধি পেল এবং পরে 20% হ্রাস পেল। মোট শতকরা পরিবর্তন কত?", options: ["A. কোনো পরিবর্তন নেই", "B. 4% বৃদ্ধি", "C. 4% হ্রাস", "D. 2% হ্রাস"], ans: 2 },
+        { q: "44. A একটি কাজ 15 দিনে এবং B 10 দিনে করতে পারে। তারা একসঙ্গে কাজটি কত দিনে শেষ করবে?", options: ["A. 5 দিন", "B. 6 দিন", "C. 7 দিন", "D. 8 দিন"], ans: 1 },
+        { q: "45. 12, 15, 18, 21, 24 সংখ্যাগুলির গড় কত?", options: ["A. 16", "B. 17", "C. 18", "D. 19"], ans: 2 },
+        { q: "46. যদি 2x + 3 = 17 হয়, তবে x-এর মান কত?", options: ["A. 5", "B. 6", "C. 7", "D. 8"], ans: 2 },
+        { q: "47. ধারাটির পরবর্তী সংখ্যাটি নির্ণয় করুন: 2, 6, 12, 20, 30, ?", options: ["A. 36", "B. 40", "C. 42", "D. 44"], ans: 2 },
+        { q: "48. যদি BOOK-কে CPPL লেখা হয়, তবে PEN-কে কীভাবে লেখা হবে?", options: ["A. QFO", "B. QEN", "C. RFO", "D. PFO"], ans: 0 },
+        { q: "49. নিচের কোনটি অন্যগুলির থেকে আলাদা?", options: ["A. 121", "B. 144", "C. 169", "D. 180"], ans: 3 },
+        { q: "50. একজন ব্যক্তি উত্তর দিকে 10 মিটার হাঁটলেন। এরপর ডানদিকে ঘুরে 5 মিটার হাঁটলেন। আবার ডানদিকে ঘুরে 10 মিটার হাঁটলেন। তিনি শুরুর স্থান থেকে কোন দিকে অবস্থান করছেন?", options: ["A. উত্তর", "B. দক্ষিণ", "C. পূর্ব", "D. পশ্চিম"], ans: 2 }
+    ];
+
+    let timerInterval;
+    let timeLeft = 40 * 60; // 40 minutes
+    let studentData = {};
+
+    function startQuiz(e) {
+        e.preventDefault();
+        
+        const nameInput = document.getElementById('fullName').value.trim();
+        const mobileInput = document.getElementById('mobileNum').value.trim();
+        
+        const nameError = document.getElementById('nameError');
+        const mobileError = document.getElementById('mobileError');
+        
+        nameError.style.display = 'none';
+        mobileError.style.display = 'none';
+        
+        // Regex: English and Bengali text + spaces only
+        const nameRegex = /^[A-Za-z\u0980-\u09FF\s]+$/;
+        // Regex: Exactly 10 digits
+        const mobileRegex = /^[0-9]{10}$/;
+        
+        let valid = true;
+        
+        if (!nameRegex.test(nameInput)) {
+            nameError.style.display = 'block';
+            valid = false;
+        }
+        
+        if (!mobileRegex.test(mobileInput)) {
+            mobileError.style.display = 'block';
+            valid = false;
+        }
+        
+        if (!valid) return;
+        
+        studentData = { name: nameInput, mobile: mobileInput };
+        
+        document.getElementById('login-sec').classList.add('hidden');
+        document.getElementById('quiz-sec').classList.remove('hidden');
+        document.getElementById('candidate-name').innerText = nameInput;
+        
+        renderQuestions();
+        startTimer();
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        
+        quizData.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'q-card';
+            
+            let optionsHTML = '';
+            q.options.forEach((opt, optIdx) => {
+                optionsHTML += `
+                    <label class="option-label" id="opt-label-${index}-${optIdx}">
+                        <input type="radio" name="q${index}" value="${optIdx}">
+                        ${opt}
+                    </label>
+                `;
+            });
+            
+            card.innerHTML = `
+                <div class="q-title">${q.q}</div>
+                <div>${optionsHTML}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Remaining: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! Submitting test automatically.");
+                submitQuiz();
+            }
+        }, 1000);
+    }
+
+    function submitQuiz() {
+        clearInterval(timerInterval);
+        
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        
+        quizData.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected) {
+                const val = parseInt(selected.value);
+                if (val === q.ans) {
+                    score += 1;
+                    correctCount++;
+                } else {
+                    score -= 0.25;
+                    wrongCount++;
+                }
+            }
+        });
+
+        studentData.score = score;
+        studentData.total = quizData.length;
+
+        // Display results
+        document.getElementById('quiz-sec').classList.add('hidden');
+        document.getElementById('result-sec').classList.remove('hidden');
+        document.getElementById('score-text').innerText = `Score: ${score} / ${quizData.length} (Correct: ${correctCount}, Wrong: ${wrongCount})`;
+
+        // Preview answer key
+        renderReview();
+
+        // Send to Google Sheets
+        sendDataToSheets();
+    }
+
+    function renderReview() {
+        const reviewContainer = document.getElementById('review-container');
+        reviewContainer.innerHTML = '';
+
+        quizData.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+
+            const card = document.createElement('div');
+            card.className = 'q-card';
+
+            let optionsHTML = '';
+            q.options.forEach((opt, optIdx) => {
+                let statusClass = '';
+                
+                if (optIdx === q.ans) {
+                    statusClass = 'correct-ans'; // Highlight green for correct answer
+                }
+                if (userAns === optIdx && userAns !== q.ans) {
+                    statusClass = 'wrong-ans'; // Highlight red for wrong selected attempt
+                }
+
+                optionsHTML += `
+                    <div class="option-label ${statusClass}">
+                        ${opt} ${optIdx === q.ans ? ' ✔ (Correct Answer)' : ''} ${userAns === optIdx && userAns !== q.ans ? ' ✖ (Your Choice)' : ''}
+                    </div>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="q-title">${q.q}</div>
+                <div>${optionsHTML}</div>
+            `;
+            reviewContainer.appendChild(card);
+        });
+    }
+
+    function sendDataToSheets() {
+        if (!SCRIPT_URL || SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+            document.getElementById('sub-status').innerText = "Result calculated. (Google Sheets URL not configured)";
+            return;
+        }
+
+        document.getElementById('sub-status').innerText = "Sending data to Google Sheet...";
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(studentData)
+        })
+        .then(() => {
+            document.getElementById('sub-status').innerText = "Data successfully saved to Google Sheet!";
+        })
+        .catch(err => {
+            console.error('Error:', err);
+            document.getElementById('sub-status').innerText = "Failed to submit data to Google Sheet.";
+        });
+    }
+</script>
+</body>
+</html>
